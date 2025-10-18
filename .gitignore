@@ -1,0 +1,85 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual Environments
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Data & Results (uploaded by users)
+data/uploads/
+results/experiments/
+results/exports/
+*.csv
+!data/examples/*.csv
+
+# Plots/Visualizations (generated)
+plots/*.png
+plots/*.jpg
+plots/*.svg
+!plots/.gitkeep
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+tmp/
+
+# Configuration (keep template only)
+config_local.yaml
+
+# Documentation build
+docs/_build/
+docs/_static/
+docs/_templates/
+
+# Test artifacts
+.tox/
+.coverage
+.pytest_cache/
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Large datasets
+*.h5
+*.hdf5
+*.parquet
+
+# Streamlit
+.streamlit/
+
+# Keep empty directories
+!.gitkeep

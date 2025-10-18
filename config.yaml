@@ -1,0 +1,76 @@
+# Configuration file for LoRaWAN ADR Simulation
+# All parameters are configurable for reproducibility
+
+simulation:
+  random_seed: 42
+  duration_hours: 2
+  time_step_seconds: 60
+
+network:
+  area_size_km: 12.0  # Square area side length (increased for more challenge)
+  num_end_devices: 30
+  num_relays: 8
+  num_gateways: 1
+  gateway_position: [6.0, 6.0]  # Center of area
+
+lora_parameters:
+  frequency_mhz: 868.0
+  bandwidth_khz: 125
+  coding_rate: "4/5"
+  spreading_factors: [7, 8, 9, 10, 11, 12]
+  tx_power_dbm: [2, 5, 8, 11, 14]
+  default_sf: 7
+  default_power_dbm: 14
+  
+channel_model:
+  path_loss_exponent: 3.8  # Increased for more realistic urban/suburban environment
+  shadowing_std_db: 12.0    # Increased shadowing variance
+  d0_meters: 1000  # Reference distance
+  pl0_db: 127.41  # Path loss at d0
+  noise_floor_dbm: -174
+  use_empirical_mapping: true  # Use dataset loss labels if available
+  
+adr:
+  history_window: 20  # Number of packets to consider
+  snr_margin_db: 10
+  adaptation_period_packets: 20
+  min_snr_threshold_db: -20
+  max_snr_threshold_db: 10
+
+relay:
+  relay_snr_threshold_db: -18  # Lower threshold for more relay assistance
+  relay_feedback_enabled: true  # Only for adr_relay mechanism
+  relay_range_multiplier: 0.5  # Relay range relative to gateway
+  strategic_positioning: true  # Place relays near weak-signal areas
+  feedback_frequency: 5  # Send feedback every N packets (proactive)
+  use_moving_average: true  # Smooth SNR for stable recommendations
+  moving_average_window: 5  # Window size for smoothing
+  aggressive_optimization: true  # Suggest lowest SF possible
+
+energy_model:
+  tx_current_ma: 120  # Transmit current
+  rx_current_ma: 12   # Receive current
+  idle_current_ua: 1.5  # Idle current
+  voltage_v: 3.3
+  preamble_symbols: 8
+  header_enabled: true
+  crc_enabled: true
+  low_data_rate_optimize: false
+
+traffic:
+  packet_generation_rate_per_hour: 4  # Average packets per device per hour
+  payload_size_bytes: 51
+  
+experiment:
+  mechanisms: ["baseline", "relay_only", "adr_relay"]
+  num_runs_per_config: 5
+  edge_device_percentage: 50  # Percentage of devices in weak signal areas
+  edge_device_distance_min: 7.0  # Minimum distance for edge devices (km)
+  create_challenging_scenario: true  # Focus on difficult cases
+  
+dataset:
+  path: "data/dataset.csv"
+  auto_download: true
+  download_url: "auto"  # Will use default public dataset
+  use_synthetic: false  # Generate synthetic data if dataset unavailable
+  synthetic_samples: 10000
